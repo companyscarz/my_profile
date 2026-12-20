@@ -58,3 +58,16 @@ def test_skills_section_and_contact_email_render():
     assert b"TOOLS &amp; TECHNOLOGIES" in response.data or b"TOOLS & TECHNOLOGIES" in response.data
     assert b"Python" in response.data
     assert b"ssempijjadeogratius256@gmail.com" in response.data
+
+
+def test_profile_details_and_education_render():
+    response = app.test_client().get("/")
+    assert response.status_code == 200
+    assert b"Ndejje, Wakiso, Uganda" in response.data
+    assert b"+256 786 489 345" in response.data
+    assert b"deogratius-ssempijja-1a7b17384" in response.data
+    assert b"Masaka Secondary School" in response.data
+    assert b"St. Henry" in response.data
+    assert b"January 2027" in response.data
+    assert b"ScarZ Forex AI" in response.data
+    assert b"ScarZ Signals" in response.data
