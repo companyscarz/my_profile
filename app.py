@@ -53,6 +53,24 @@ def _load_projects():
 
     return [
         {
+            "name": "ScarZ Signals",
+            "category": "Fintech · Trading Intelligence",
+            "description": "A trading intelligence platform delivering market research and structured signals through a Flask and PostgreSQL application.",
+            "stack": ["Python", "Flask", "PostgreSQL", "PWA"],
+            "demo_url": _http_url(os.getenv("SCARZ_SIGNALS_URL")),
+            "repo_url": _http_url(os.getenv("SCARZ_SIGNALS_REPO_URL", "https://github.com/companyscarz/ScarZ_signals")),
+            "accent": "blue",
+        },
+        {
+            "name": "ScarZ Forex AI",
+            "category": "AI · Financial Technology",
+            "description": "An AI-assisted forex research and signal application with a progressive web dashboard and MetaTrader 5 integration work.",
+            "stack": ["Python", "AI", "Flask", "MT5"],
+            "demo_url": _http_url(os.getenv("SCARZ_FOREX_AI_URL")),
+            "repo_url": _http_url(os.getenv("SCARZ_FOREX_AI_REPO_URL", "https://github.com/companyscarz/scarz-forex-ai")),
+            "accent": "violet",
+        },
+        {
             "name": "Digital Read",
             "category": "Education · Digital Library",
             "description": "A pocket-sized digital library connecting readers, creators, teachers, and libraries.",
