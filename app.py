@@ -140,7 +140,12 @@ def index():
     skills = [
         "Python", "Flask", "PostgreSQL", "HTML · CSS · JavaScript", "PydanticAI", "AI application development", "Progressive Web Apps", "API integration", "Docker & Dokploy deployment", "Git & GitHub",
     ]
-    return render_template("index.html", profile=profile, projects=projects, skills=skills)
+    education = [
+        {"qualification": "Uganda Advanced Certificate of Education (UACE)", "institution": "Masaka Secondary School", "year": "2025"},
+        {"qualification": "Uganda Certificate of Education (UCE)", "institution": "St. Henry's College Kitovu", "year": "2022"},
+        {"qualification": "AI and Robotics Certificate", "institution": "Seeta University", "year": ""},
+    ]
+    return render_template("index.html", profile=profile, projects=projects, skills=skills, education=education)
 
 
 @app.get("/health")
