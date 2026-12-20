@@ -18,6 +18,19 @@ def _http_url(value):
     return value if parsed.scheme in {"http", "https"} and parsed.netloc else ""
 
 
+def _image_url(value):
+    """Allow public HTTP(S) image URLs or safe paths under /static/images/."""
+    value = (value or "").strip()
+    if not value:
+        return ""
+    parsed = urlparse(value)
+    if parsed.scheme in {"http", "https"} and parsed.netloc:
+        return value
+    if value.startswith("/static/images/") and ".." not in value.split("/"):
+        return value
+    return ""
+
+
 def _load_projects():
     raw = os.getenv("PROJECTS_JSON", "").strip()
     if raw:
@@ -45,6 +58,7 @@ def _load_projects():
                         ][:5],
                         "demo_url": _http_url(item.get("url")),
                         "repo_url": _http_url(item.get("repo")),
+                        "image_url": _image_url(item.get("image")),
                         "accent": str(item.get("accent", "blue")).strip().lower(),
                     })
                 return projects
@@ -59,6 +73,7 @@ def _load_projects():
             "stack": ["Python", "Flask", "PostgreSQL", "PWA"],
             "demo_url": _http_url(os.getenv("SCARZ_SIGNALS_URL")),
             "repo_url": _http_url(os.getenv("SCARZ_SIGNALS_REPO_URL", "https://github.com/companyscarz/ScarZ_signals")),
+            "image_url": _image_url(os.getenv("SCARZ_SIGNALS_IMAGE_URL")),
             "accent": "blue",
         },
         {
@@ -68,6 +83,7 @@ def _load_projects():
             "stack": ["Python", "AI", "Flask", "MT5"],
             "demo_url": _http_url(os.getenv("SCARZ_FOREX_AI_URL")),
             "repo_url": _http_url(os.getenv("SCARZ_FOREX_AI_REPO_URL", "https://github.com/companyscarz/scarz-forex-ai")),
+            "image_url": _image_url(os.getenv("SCARZ_FOREX_AI_IMAGE_URL")),
             "accent": "violet",
         },
         {
@@ -77,6 +93,7 @@ def _load_projects():
             "stack": ["Flask", "PostgreSQL", "PWA"],
             "demo_url": _http_url(os.getenv("DIGITAL_READ_URL")),
             "repo_url": _http_url(os.getenv("DIGITAL_READ_REPO_URL")),
+            "image_url": _image_url(os.getenv("DIGITAL_READ_IMAGE_URL")),
             "accent": "blue",
         },
         {
@@ -86,6 +103,7 @@ def _load_projects():
             "stack": ["Flask", "PostgreSQL", "Payments"],
             "demo_url": _http_url(os.getenv("QAVZUNO_URL")),
             "repo_url": _http_url(os.getenv("QAVZUNO_REPO_URL")),
+            "image_url": _image_url(os.getenv("QAVZUNO_IMAGE_URL")),
             "accent": "orange",
         },
         {
@@ -95,6 +113,7 @@ def _load_projects():
             "stack": ["Python", "Flask", "PostgreSQL"],
             "demo_url": _http_url(os.getenv("SCARZ_POS_URL")),
             "repo_url": _http_url(os.getenv("SCARZ_POS_REPO_URL")),
+            "image_url": _image_url(os.getenv("SCARZ_POS_IMAGE_URL")),
             "accent": "violet",
         },
         {
@@ -104,6 +123,7 @@ def _load_projects():
             "stack": ["Python", "Flask", "Web"],
             "demo_url": _http_url(os.getenv("KLS_URL")),
             "repo_url": _http_url(os.getenv("KLS_REPO_URL")),
+            "image_url": _image_url(os.getenv("KLS_IMAGE_URL")),
             "accent": "teal",
         },
     ]
@@ -127,9 +147,9 @@ def index():
         "github_url": _http_url(os.getenv("GITHUB_URL", "https://github.com/companyscarz")),
         "linkedin_url": _http_url(os.getenv("LINKEDIN_URL", "https://www.linkedin.com/in/deogratius-ssempijja-1a7b17384")),
         "website_url": _http_url(os.getenv("PROFILE_WEBSITE_URL", "https://company-scarz-website-my-profile-website-b5d154-5-189-160-225.sslip.io/")),
-        "profile_image_url": _http_url(os.getenv("PROFILE_IMAGE_URL")),
-        "logo_url": _http_url(os.getenv("LOGO_URL")),
-        "favicon_url": _http_url(os.getenv("FAVICON_URL")),
+        "profile_image_url": _image_url(os.getenv("PROFILE_IMAGE_URL")),
+        "logo_url": _image_url(os.getenv("LOGO_URL")),
+        "favicon_url": _image_url(os.getenv("FAVICON_URL")),
         "phone": os.getenv("PROFILE_PHONE", "+256 786 489 345").strip(),
         "availability": os.getenv("PROFILE_AVAILABILITY", "Open to software, AI and international opportunities").strip(),
         "about": os.getenv(
