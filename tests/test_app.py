@@ -71,3 +71,20 @@ def test_profile_details_and_education_render():
     assert b"January 2027" in response.data
     assert b"ScarZ Forex AI" in response.data
     assert b"ScarZ Signals" in response.data
+
+
+def test_project_cover_images_render_from_environment(monkeypatch):
+    monkeypatch.setenv("SCARZ_SIGNALS_IMAGE_URL", "/static/images/scarz-signals-cover.webp")
+    response = app.test_client().get("/")
+
+    assert response.status_code == 200
+    assert b"/static/images/scarz-signals-cover.webp" in response.data
+    assert b"ScarZ Signals project cover" in response.data
+
+
+def test_image_url_rejects_unsafe_local_paths():
+    from app import _image_url
+
+    assert _image_url("/static/images/profile-photo.jpg") == "/static/images/profile-photo.jpg"
+    assert _image_url("/static/../../secret.txt") == ""
+    assert _image_url("javascript:alert(1)") == ""
