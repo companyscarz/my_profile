@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1020">
   <meta name="description" content="{{ profile.intro }}">
+  <meta name="author" content="{{ profile.name }}">
+  <meta name="robots" content="index, follow">
+  <meta property="og:locale" content="en_UG">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ profile.name }} — {{ profile.headline }}">
+  <meta name="twitter:description" content="{{ profile.intro }}">
   <meta property="og:type" content="website">
   <meta property="og:title" content="{{ profile.name }} — {{ profile.headline }}">
   <meta property="og:description" content="{{ profile.intro }}">
@@ -32,6 +38,7 @@
       <a href="#about">About</a>
       <a href="#work">Projects</a>
       <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
       <a href="#approach">Approach</a>
       <a class="nav-contact" href="#contact">Let's talk <span aria-hidden="true">↗</span></a>
     </nav>
@@ -42,7 +49,7 @@
       <div class="hero-copy">
         <div class="eyebrow"><span class="status-dot"></span>{{ profile.availability }}</div>
         <p class="hero-kicker">HELLO, I'M {{ profile.name|upper }}</p>
-        <h1>I build digital things<br>that <span class="gradient-text">make a difference.</span></h1>
+        <h1>Building ideas into<br><span class="gradient-text">useful technology.</span></h1>
         <p class="hero-description">{{ profile.intro }}</p>
         <div class="hero-actions">
           <a class="button button-primary" href="#work">Explore my work <span aria-hidden="true">↘</span></a>
@@ -118,6 +125,12 @@
       </div>
     </section>
 
+    <section class="education-section section-wrap" id="education">
+      <div class="section-heading"><div><p class="section-kicker">LEARNING & DEVELOPMENT</p><h2>Education and <span class="gradient-text">growth.</span></h2></div><p class="section-aside">Formal education, technical certification and continuous independent learning.</p></div>
+      <div class="education-grid">{% for item in education %}<article class="education-card"><span class="education-year">{{ item.year or "Certificate" }}</span><h3>{{ item.qualification }}</h3><p>{{ item.institution }}</p></article>{% endfor %}</div>
+      <div class="language-panel"><p class="section-kicker">LANGUAGES</p><div class="language-list"><span><strong>English</strong> · Luganda</span><span><strong>German</strong> · A2 completed; B1 planned for January 2027</span></div><p class="language-note">German studies at Goethe-Zentrum Uganda.</p></div>
+    </section>
+
     <section class="about-section section-wrap" id="about">
       <div class="about-label"><span class="section-kicker">A LITTLE ABOUT ME</span><span class="about-line"></span></div>
       <div class="about-content">
@@ -150,8 +163,10 @@
         <p class="contact-copy">Have a project, an opportunity, or an idea you'd like to explore? I'd be glad to hear from you.</p>
         <div class="contact-actions">
           {% if profile.email %}<a class="button button-primary" href="mailto:{{ profile.email }}">Email me <span aria-hidden="true">↗</span></a>{% else %}<span class="button button-primary button-disabled">Email details coming soon</span>{% endif %}
+          {% if profile.linkedin_url %}<a class="button button-outline" href="{{ profile.linkedin_url }}" target="_blank" rel="noopener noreferrer">Connect on LinkedIn <span aria-hidden="true">↗</span></a>{% endif %}
           {% if profile.github_url %}<a class="button button-outline" href="{{ profile.github_url }}" target="_blank" rel="noopener noreferrer">Find me on GitHub <span aria-hidden="true">↗</span></a>{% endif %}
         </div>
+        <div class="contact-details">{% if profile.email %}<a href="mailto:{{ profile.email }}">{{ profile.email }}</a>{% endif %}{% if profile.phone %}<a href="tel:{{ profile.phone|replace(' ', '') }}">{{ profile.phone }}</a>{% endif %}</div>
       </div>
     </section>
   </main>
