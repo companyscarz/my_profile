@@ -116,12 +116,12 @@ def index():
         "name": os.getenv("PROFILE_NAME", "Ssempijja Deogratius").strip(),
         "headline": os.getenv(
             "PROFILE_HEADLINE",
-            "Software developer building useful digital products.",
+            "Self-taught software developer and independent product builder.",
         ).strip(),
         "location": os.getenv("PROFILE_LOCATION", "Ndejje, Wakiso, Uganda").strip(),
         "intro": os.getenv(
             "PROFILE_INTRO",
-            "I turn practical ideas into thoughtful digital experiences — from education and commerce to business tools and logistics.",
+            "I am a self-taught software developer and independent product builder creating web applications, AI-powered tools and practical digital products.",
         ).strip(),
         "email": os.getenv("PROFILE_EMAIL", "ssempijjadeogratius256@gmail.com").strip(),
         "github_url": _http_url(os.getenv("GITHUB_URL", "https://github.com/companyscarz")),
@@ -134,7 +134,7 @@ def index():
         "availability": os.getenv("PROFILE_AVAILABILITY", "Open to software, AI and international opportunities").strip(),
         "about": os.getenv(
             "PROFILE_ABOUT",
-            "I enjoy building software that solves real problems. My work spans web applications, digital learning, e-commerce, business tools, and customer-focused platforms. I value practical solutions, steady improvement, and building responsibly.",
+            "I am a Uganda-based, self-taught software developer who learns by building. Through independent projects, I explore web application development, AI-enabled products, digital learning, e-commerce and business software. I enjoy taking ideas from problem definition through implementation, testing and deployment. Alongside software development, I am continuing my German studies and expanding my understanding of technology and entrepreneurship.",
         ).strip(),
     }
     skills = [
