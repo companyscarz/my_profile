@@ -92,13 +92,17 @@
       <div class="project-grid">
         {% for project in projects %}
         <article class="project-card accent-{{ project.accent if project.accent in ['blue', 'orange', 'violet', 'teal', 'pink', 'green'] else 'blue' }}">
-          <div class="project-art">
+          <div class="project-art{% if project.image_url %} project-art-has-image{% endif %}">
+            {% if project.image_url %}
+            <img class="project-cover" src="{{ project.image_url }}" alt="{{ project.name }} project cover" loading="lazy">
+            {% else %}
             <div class="art-grid" aria-hidden="true"></div>
             <div class="project-monogram" aria-hidden="true">{{ project.name[:1]|upper }}</div>
-            <span class="project-index">{{ "%02d"|format(loop.index) }}</span>
-            <span class="project-category">{{ project.category }}</span>
             <span class="art-orbit art-orbit-a" aria-hidden="true"></span>
             <span class="art-orbit art-orbit-b" aria-hidden="true"></span>
+            {% endif %}
+            <span class="project-index">{{ "%02d"|format(loop.index) }}</span>
+            <span class="project-category">{{ project.category }}</span>
           </div>
           <div class="project-content">
             <div class="project-title-row"><h3>{{ project.name }}</h3><span class="project-arrow" aria-hidden="true">↗</span></div>
